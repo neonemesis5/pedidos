@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Acceso No Autorizado</title>
+</head>
+<body>
+    <h1>Acceso Restringido</h1>
+    <p>No tienes autorización para acceder a esta sección.</p>
+    <p>Serás redirigido al inicio de sesión en unos segundos.</p>
+
+    <script>
+        setTimeout(function() {
+            window.location.href = "view/login.php";
+        }, 3000); // Redirige después de 3 segundos
+    </script>
+</body>
+</html>
