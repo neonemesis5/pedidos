@@ -118,6 +118,7 @@ if (!isset($_SESSION['user_id'])) {
     <div class="sidebar">
         <h2>📊 Reportes del Sistema</h2>
         <button onclick="loadReport('diarioformasp.php')">📅 Diario de Dinero</button>
+        <button onclick="loadReport('diarioformasp.php')">📅 Diario de Dinero x Cajero</button>        
         <button onclick="loadReport('diarioventasprod.php')">🛒 Ventas de Mercancía</button>
         <button onclick="loadReport('repkardex2.php')">📦 Entradas y Salidas</button>
         <button onclick="loadReport('repcompras2.php')">🛍 Compras Mercancía</button>

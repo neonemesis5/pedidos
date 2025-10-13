@@ -71,9 +71,9 @@ try {
 
         // Preparar datos para insertar en la tabla `detalle_formap`
         $detalle = [
-            'pedido_id' => $pedidoId,
             'formapago_id' => $formaPagoId,
             'moneda_id' => $monedaId,
+            'pedido_id' => $pedidoId,
             'fecha' => date('Y-m-d H:i:s'),
             'monto' => $monto,
             'status' => 'E' // 'A' para activo
@@ -81,7 +81,6 @@ try {
 
         // Registrar el detalle que se va a insertar en el debug.log
         file_put_contents('debug.log', "[" . date('Y-m-d H:i:s') . "] Insertando detalle: " . print_r($detalle, true) . PHP_EOL, FILE_APPEND);
-
         // Insertar el detalle
         $detalleFormaPagoController->addDetalleFormaPago($detalle);
     }

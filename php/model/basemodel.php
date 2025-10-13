@@ -73,7 +73,7 @@ class BaseModel
 
             // Ejecutar la consulta con los placeholders
             $stmt->execute($placeholders);
-
+            // echo "Registros encontrados: " . $stmt->rowCount() . "<br>";
             // Devolver resultados dependiendo de la consulta
             if ($fetchAll) {
                 return $stmt->fetchAll(); // Para múltiples registros
@@ -101,7 +101,34 @@ class BaseModel
         $stmt = $this->db->getConnection()->prepare($sql);
         return $stmt->execute($data);
     }
-
+    /**
+     * Inserta un registro en una tabla y retorna el ID del registro insertado.
+     *
+     * @param string $table Nombre de la tabla.
+     * @param array $data Datos a insertar (clave => valor).
+     * @param string $primaryKey Nombre de la clave primaria (por defecto 'id').
+     * @return int|string|false ID del registro insertado o false en caso de error.
+     */
+    // public function insert($table, $data, $primaryKey = 'id')
+    // {
+    //     $columns = implode(", ", array_keys($data));
+    //     $placeholders = ":" . implode(", :", array_keys($data));
+        
+    //     // Usar RETURNING con la clave primaria específica
+    //     $sql = "INSERT INTO $table ($columns) VALUES ($placeholders) RETURNING $primaryKey";
+        
+    //     try {
+    //         $stmt = $this->db->getConnection()->prepare($sql);
+    //         $stmt->execute($data);
+            
+    //         $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    //         return $result ? $result[$primaryKey] : false;
+            
+    //     } catch (PDOException $e) {
+    //         error_log("Error al insertar en $table: " . $e->getMessage());
+    //         return false;
+    //     }
+    // }
     /**
      * Actualiza un registro en una tabla.
      *

@@ -12,23 +12,16 @@ class RepAdminModel extends BaseModel
      * @param string $fecha Fecha en formato 'YYYY-MM-DD'.
      * @return array Lista de registros del reporte diario.
      */
-    public function getDiarioCaja($fecha)
+    public function getPedidosFecha($fecha)
     {
-        $sql = "
-            SELECT 
-                CONCAT(fp.id, '-', mon.id) AS ID,
-                fp.nombre AS forma_pago,
-                mon.nombre AS moneda,
-                SUM(dfp.monto) AS total
-            FROM formapago fp 
-            JOIN detalle_formap dfp ON dfp.formapago_id = fp.id
-            JOIN moneda mon ON mon.id = dfp.moneda_id
-            WHERE dfp.fecha::date = :fecha
-            GROUP BY CONCAT(fp.id, '-', mon.id), fp.nombre, mon.nombre
-            ORDER BY 2
-        ";
-
+        $sql = "SELECT * FROM PEDIDO WHERE fecha::date = :fecha";
         return $this->customQuery($sql, ['fecha' => $fecha]);
+    }
+
+    public function getDiarioCajaRecibido($fecha)
+    {
+        $sql = 'SELECT * FROM DIARIO_CAJA WHERE fecha::date = :fecha AND status = :status';
+        return $this->customQuery($sql, ['fecha' => $fecha,'status' => 'A']);
     }
     /**
      * Obtiene el reporte diario de caja.

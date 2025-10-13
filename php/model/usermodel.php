@@ -16,4 +16,9 @@ class UserModel extends BaseModel {
         $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT); // Hash de la contraseña
         return $this->insert($this->table, $data);
     }
+
+    public function getDate(){
+        $stmt = $this->db->query('SELECT NOW() AS FECHA',[]);
+        return explode(' ',$stmt[0]['fecha'])[0];
+    }
 }

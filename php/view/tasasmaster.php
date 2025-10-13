@@ -133,7 +133,7 @@ $tasas = $tasaController->getCurrentRates3();
                                     if($tasa['nom1'] === 'COP' && $tasa['nom2'] === 'BSS')
                                         echo number_format($tasa['monto'], 4, ',', '.'); 
                                     else
-                                        echo number_format($tasa['monto'], 0, ',', '.'); 
+                                        echo number_format($tasa['monto'], 2, ',', '.'); 
                                 ?>
                             </td>
                             <td>

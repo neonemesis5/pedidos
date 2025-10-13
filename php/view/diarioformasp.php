@@ -13,16 +13,24 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once __DIR__ . '/../controller/RepAdminController.php';
-require_once __DIR__ . '/../controller/PedidoController.php';
+// require_once __DIR__ . '/../controller/PedidoController.php';
+require_once __DIR__ . '/../controller/diariocajacontroller.php';
 
 $controller = new RepAdminController();
-$pedidoController = new PedidoController();
+// $pedidoController = new PedidoController();
 
 // Obtener la fecha desde GET (siempre la recibe desde `repgeneral.php`)
 $fecha = $_GET['fecha'] ?? date('Y-m-d');
 
 // Llamar al método para generar el reporte
 $res = $controller->getDiarioCaja($fecha);
+// echo '<pre>';
+//     print_r([
+//         $res,
+        
+//     ]);
+// echo '</pre>';
+
 ?>
 
 <h1>REPORTE DIARIO DINERO</h1>

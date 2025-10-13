@@ -7,6 +7,7 @@ class AuthController extends BaseController {
     private $userModel;
 
     public function __construct() {
+        parent::__construct(); // ✅ IMPORTANTE: Llama al constructor padre
         $this->userModel = new UserModel();
     }
 
@@ -18,13 +19,13 @@ class AuthController extends BaseController {
         if (!$user || !password_verify($password, $user['password'])) {
             throw new Exception("Usuario o contraseña incorrectos.");
         }
-
-        // Iniciar sesión
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['username'] = $user['username'];
-        $_SESSION['rol_id'] = $user['rol_id'];
-        $_SESSION['nombre'] = $user['nombre'];
-        $_SESSION['status'] = $user['status'];
+        $_date = $this->userModel->getDate();
+        $this->setSession('user_id', $user['id']);
+        $this->setSession('username', $user['username']);
+        $this->setSession('rol_id', $user['rol_id']);
+        $this->setSession('nombre', $user['nombre']);
+        $this->setSession('status', $user['status']);
+        $this->setSession('date', $_date);
     }
 
     public function logout() {
